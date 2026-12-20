@@ -116,3 +116,31 @@ kbd { font: .72rem ui-monospace, monospace; color: var(--muted); }
   font: .8rem/1.45 ui-monospace, monospace;
   white-space: pre-wrap;
 }
+
+.toolbar { flex-wrap: wrap; }
+.editor-page[data-editor-theme="monokai"] {
+  background: #24251f;
+  --surface: #303129;
+  --line: #545548;
+  --accent: #d7eea5;
+  --muted: #c5cab6;
+}
+.editor-page[data-editor-theme="default"] {
+  color-scheme: light;
+  background: #eff4ef;
+  color: #1c3328;
+  --surface: #fff;
+  --line: #c7d5cc;
+  --accent: #226d46;
+  --muted: #496657;
+}
+.editor-page[data-editor-theme="default"] .toolbar button {
+  background: var(--accent);
+  color: #fff;
+}
+.editor-page[data-editor-theme="default"] .run-settings input,
+.editor-page[data-editor-theme="default"] .run-settings select,
+.editor-page[data-editor-theme="default"] #setup-code {
+  background: #ecf5ee;
+  color: #224833;
+}

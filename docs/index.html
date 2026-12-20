@@ -12,13 +12,14 @@
     <nav aria-label="TurtleJS navigation">
       <a href="../demos/index.html">Demos</a>
       <a href="../editor/index.html">Open editor</a>
+      <a href="hy.html" hreflang="hy" lang="hy">Հայերեն</a>
     </nav>
     <h1>TurtleJS guide</h1>
     <p>This getting-started guide was recently generated with AI assistance to make the existing TurtleJS demos and editor easier to use.</p>
 
     <section aria-labelledby="start">
       <h2 id="start">Draw a square</h2>
-      <p>Paste a complete example into the editor and press <strong>Run</strong> or <kbd>Ctrl / ⌘ + Enter</kbd>. The editor provides <code>previewSize</code> and <code>canvPos</code> for the drawing area.</p>
+      <p>Paste a complete example into the editor and press <strong>Run</strong> or <kbd>Ctrl / ⌘ + Enter</kbd>. The examples use the editor’s preview helpers to create a canvas.</p>
       <pre><code data-example="square">const plot = new Plot(previewSize, previewSize, canvPos);
 const turtle = new Turtle(plot);
 turtle.pu();
@@ -32,6 +33,30 @@ for (let side = 0; side &lt; 4; side++) {
     turtle.tr(PI / 2);
 }</code></pre>
       <p>Angles are in radians. <code>PI / 2</code> is a quarter turn and <code>TWO_PI</code> is a full turn.</p>
+    </section>
+
+    <section aria-labelledby="coordinates">
+      <h2 id="coordinates">Canvas coordinates and heading</h2>
+      <p>The origin <code>(0, 0)</code> is in the top-left corner. <strong>X increases to the right.</strong> <strong>Y increases downward.</strong> On a 480 × 480 canvas, <code>go(360, 120)</code> moves to a point near the top-right, and <code>center()</code> moves to <code>(240, 240)</code>.</p>
+      <figure>
+        <img src="images/coordinates.png" alt="Canvas axes: x points right, y points down; the center is at (240, 240).">
+        <figcaption>Canvas axes and three positions on the editor’s 480 × 480 drawing surface.</figcaption>
+      </figure>
+      <p>A new turtle faces right at heading <code>0</code>. Because canvas Y goes down, a positive <code>tr(PI / 2)</code> rotates the turtle clockwise to face down. <code>tl(PI / 2)</code> turns it counterclockwise.</p>
+      <figure>
+        <img src="images/heading.png" alt="The turtle faces right at 0 radians, down at π/2, left at π, and up at 3π/2.">
+        <figcaption>Headings increase clockwise. A full turn is <code>TWO_PI</code>.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="helpers">
+      <h2 id="helpers">Editor preview helpers</h2>
+      <dl class="command-list">
+        <dt><code>previewWidth</code> and <code>previewHeight</code></dt><dd>The logical width and height of the editor’s drawing canvas, currently 480 pixels each.</dd>
+        <dt><code>previewSize</code></dt><dd>The smaller of the two dimensions. Use it for square examples.</dd>
+        <dt><code>canvPos</code></dt><dd>The editor preview’s parent element. The plot attaches its canvas here.</dd>
+      </dl>
+      <p>These names belong to the editor wrapper. On a phone, the visible canvas scales to fit, while the drawing still uses the same logical coordinates. In a standalone page using just the core, pass your own dimensions and parent element, such as <code>new Plot(600, 400, document.body)</code>.</p>
     </section>
 
     <section aria-labelledby="settings">

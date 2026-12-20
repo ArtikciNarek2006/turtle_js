@@ -14,7 +14,8 @@
         "Education"
     ],
     "date_published": "2026-12-20",
-    "version": "1.1",
+    "version": "1.2",
     "entry": "demos/index.html",
-    "editor_entry": "editor/index.html"
+    "editor_entry": "editor/index.html",
+    "date_created": "2021-10-25"
 }

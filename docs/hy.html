@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurtleJS-ի ուղեցույց</title>
+  <link rel="stylesheet" href="../editor/site.css">
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body>
+  <main class="guide">
+    <nav aria-label="TurtleJS-ի էջեր">
+      <a href="../demos/index.html">Օրինակներ</a>
+      <a href="../editor/index.html">Բացել խմբագրիչը</a>
+      <a href="index.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <h1>TurtleJS-ի ուղեցույց</h1>
+    <p>Այս ուղեցույցը վերջերս պատրաստվել է արհեստական բանականության օգնությամբ, որպեսզի խմբագրիչն ու օրինակներն ավելի հեշտ լինի օգտագործել։</p>
+
+    <section>
+      <h2>Նկարի՛ր քառակուսի</h2>
+      <p>Ամբողջ օրինակը տեղադրի՛ր խմբագրիչում և սեղմի՛ր <strong>Run</strong> կամ <kbd>Ctrl / ⌘ + Enter</kbd>։</p>
+      <pre><code data-example="square">const plot = new Plot(previewSize, previewSize, canvPos);
+const turtle = new Turtle(plot);
+turtle.pu();
+turtle.go(185, 185);
+turtle.pd();
+turtle.pc("#a3edbc");
+turtle.pw(3);
+
+for (let side = 0; side &lt; 4; side++) {
+    turtle.fw(110);
+    turtle.tr(PI / 2);
+}</code></pre>
+      <p>Անկյունները ռադիաններով են։ <code>PI / 2</code>-ը քառորդ պտույտ է, իսկ <code>TWO_PI</code>-ը՝ լրիվ պտույտ։</p>
+    </section>
+
+    <section>
+      <h2>Կոորդինատներ և ուղղություն</h2>
+      <p><code>(0, 0)</code> կետը կտավի վերին ձախ անկյունում է։ <strong>X-ն աճում է դեպի աջ, Y-ը՝ դեպի ներքև։</strong> 480 × 480 չափի կտավի վրա <code>go(360, 120)</code>-ը տեղափոխում է կրիային դեպի վերին աջ հատվածը, իսկ <code>center()</code>-ը՝ <code>(240, 240)</code> կենտրոն։</p>
+      <figure>
+        <img src="images/coordinates.png" alt="Կտավի X առանցքն ուղղված է դեպի աջ, Y-ը՝ ներքև։ Կենտրոնը (240, 240) կետն է։">
+        <figcaption>Խմբագրիչի 480 × 480 կտավի առանցքները և երեք օրինակային դիրք։</figcaption>
+      </figure>
+      <p>Սկզբում կրիան նայում է աջ, և ուղղության անկյունը <code>0</code> է։ <code>tr(PI / 2)</code>-ը շրջում է նրան ժամացույցի սլաքի ուղղությամբ դեպի ներքև, իսկ <code>tl(PI / 2)</code>-ը՝ հակառակ ուղղությամբ։</p>
+      <figure>
+        <img src="images/heading.png" alt="Կրիան 0 անկյան դեպքում նայում է աջ, π/2-ի դեպքում՝ ներքև, π-ի դեպքում՝ ձախ, իսկ 3π/2-ի դեպքում՝ վերև։">
+        <figcaption>Անկյունն աճում է ժամացույցի սլաքի ուղղությամբ։ Լրիվ պտույտը <code>TWO_PI</code> է։</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Խմբագրիչի օժանդակ փոփոխականները</h2>
+      <dl class="command-list">
+        <dt><code>previewWidth</code> և <code>previewHeight</code></dt><dd>Նախադիտման կտավի տրամաբանական լայնությունն ու բարձրությունը։ Երկուսն էլ այժմ 480 պիքսել են։</dd>
+        <dt><code>previewSize</code></dt><dd>Երկու չափերից փոքրը։ Օգտակար է քառակուսի կտավ ստեղծելու համար։</dd>
+        <dt><code>canvPos</code></dt><dd>Խմբագրիչի այն HTML տարրը, որի մեջ ավելացվում է կտավը։</dd>
+      </dl>
+      <p>Այս անունները տրամադրում է խմբագրիչը։ Հեռախոսում կտավը փոքրանում է ըստ էկրանի, սակայն նկարի կոորդինատները նույնն են մնում։ Եթե օգտագործում ես միայն գրադարանը, չափերն ու ծնող տարրը նշի՛ր ինքդ, օրինակ՝ <code>new Plot(600, 400, document.body)</code>։</p>
+    </section>
+
+    <section>
+      <h2>Կատարման ռեժիմը</h2>
+      <p><strong>Full speed</strong> ռեժիմում հրամաններն անմիջապես կատարվում են։ <strong>Step by step</strong> ռեժիմում դրանք հերթագրվում են և աստիճանաբար նկարվում։ Կարգավորումը փոխելիս ծրագիրը նորից է սկսվում մաքուր կտավով։</p>
+      <p>Առանձին ծրագրում կարգավորումները գրի՛ր <code>Plot</code> կամ <code>Turtle</code> ստեղծելուց առաջ։ Խմբագրիչը կիրառում է քո կոդից վերև ցուցադրված արժեքները։</p>
+      <pre><code>Plot.running_mode = "step-by-step"; // կամ "full-speed"
+Turtle.defaultFramerate = 30;
+Plot.defaultBackground = "#111816";</code></pre>
+    </section>
+
+    <section>
+      <h2>Կրիայի հրամանները</h2>
+      <dl class="command-list">
+        <dt><code>fw(distance)</code> / <code>bw(distance)</code></dt><dd>Տեղաշարժում են կրիային առաջ կամ հետ՝ նշված չափով։</dd>
+        <dt><code>tr(angle)</code> / <code>tl(angle)</code></dt><dd>Պտտում են աջ կամ ձախ՝ ռադիաններով տրված անկյամբ։</dd>
+        <dt><code>go(x, y)</code> / <code>center()</code></dt><dd>Տեղափոխում են նշված կետ կամ կտավի կենտրոն։ Առանց գիծ քաշելու շարժվելու համար նախ բարձրացրո՛ւ գրիչը։</dd>
+        <dt><code>pu()</code> / <code>pd()</code></dt><dd>Բարձրացնում կամ իջեցնում են գրիչը։</dd>
+        <dt><code>pc(color)</code> / <code>pw(width)</code></dt><dd>Սահմանում են գրչի CSS գույնն ու հաստությունը պիքսելներով։</dd>
+        <dt><code>line(x1, y1, x2, y2)</code> / <code>point(x, y, radius)</code></dt><dd>Նկարում են հատված կամ փոքր շրջան ըստ կոորդինատների։</dd>
+        <dt><code>sh()</code> / <code>ss()</code></dt><dd>Թաքցնում կամ ցույց են տալիս կրիայի նշանը քայլային դիտման ժամանակ։</dd>
+        <dt><code>clear()</code> / <code>reset()</code></dt><dd>Մաքրում են նկարը կամ վերականգնում կրիայի սկզբնական դիրքն ու գրչի կարգավորումները։</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Կառավարում սլաքների ստեղներով</h2>
+      <p>Ընտրի՛ր <strong>Full speed</strong> ռեժիմը, աշխատեցրո՛ւ օրինակը և սեղմի՛ր կտավի վրա, որպեսզի այն ստանա ստեղնաշարի ազդանշանները։ Վերևի ու ներքևի սլաքները տեղափոխում են կրիային, ձախն ու աջը՝ պտտում։</p>
+      <pre><code data-example="keyboard">const plot = new Plot(previewSize, previewSize, canvPos);
+const turtle = new Turtle(plot);
+turtle.pc("#8bddd4");
+turtle.pw(3);
+
+plot.canvas.tabIndex = 0;
+plot.canvas.setAttribute("aria-label", "Turtle drawing with arrow keys");
+plot.canvas.addEventListener("pointerdown", () =&gt; plot.canvas.focus());
+
+plot.canvas.addEventListener("keydown", event =&gt; {
+    switch (event.key) {
+        case "ArrowUp":    turtle.fw(12); break;
+        case "ArrowDown":  turtle.bw(12); break;
+        case "ArrowLeft":  turtle.tl(PI / 12); break;
+        case "ArrowRight": turtle.tr(PI / 12); break;
+        default: return;
+    }
+    event.preventDefault();
+});</code></pre>
+    </section>
+
+    <section>
+      <h2>Ֆունկցիաներ, զանգվածներ և հպումներ</h2>
+      <p>Ֆունկցիան թույլ է տալիս նույն նկարչական հրամանը կրկին օգտագործել։ Գույները կարելի է պահել զանգվածում և <code>%</code> գործողությամբ հերթով ընտրել դրանք։ Այս օրինակը յուրաքանչյուր սեղմման կամ հպման ժամանակ մի նշան է նկարում։</p>
+      <pre><code data-example="pointer">const plot = new Plot(previewSize, previewSize, canvPos);
+const turtle = new Turtle(plot);
+const colors = ["#a3edbc", "#8bddd4", "#f7c47e"];
+let nextColor = 0;
+
+function mark(x, y) {
+    turtle.pc(colors[nextColor]);
+    turtle.pw(3);
+    turtle.point(x, y, 8);
+    nextColor = (nextColor + 1) % colors.length;
+}
+
+plot.canvas.addEventListener("pointerdown", event =&gt; {
+    const box = plot.canvas.getBoundingClientRect();
+    const x = (event.clientX - box.left) * plot.canvas.width / box.width;
+    const y = (event.clientY - box.top) * plot.canvas.height / box.height;
+    mark(x, y);
+});</code></pre>
+      <p>Շարունակական անիմացիայի հաջորդ կադրը կարելի է կանչել <code>requestAnimationFrame(draw)</code>-ով։ Այդ կիրառությունը կա <a href="../demos/pyramid/script.js">պտտվող բուրգի օրինակում</a>։</p>
+    </section>
+  </main>
+</body>
+</html>

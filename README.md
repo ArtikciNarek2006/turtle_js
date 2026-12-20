@@ -4,7 +4,7 @@ TurtleJS draws on an HTML canvas with programmable turtle commands. The project 
 
 - [Demo hub](demos/index.html)
 - [Browser editor](editor/index.html)
-- [Getting-started guide](docs/index.html)
+- Getting-started guide in [English](docs/index.html) and [Հայերեն](docs/hy.html)
 - [Polar heart](demos/heart/index.html)
 - [Rotating pyramid](demos/pyramid/index.html)
 
@@ -12,7 +12,7 @@ TurtleJS draws on an HTML canvas with programmable turtle commands. The project 
 
 Open `index.html` in a desktop or mobile browser. You can also serve this directory over HTTP with `python3 -m http.server`.
 
-The editor gives user-written JavaScript an isolated preview frame. Select an example or write your own using `Plot` and `Turtle`. The editor shows the static settings it applies before running your code. Change Execution, Animation FPS, or Canvas background to rerun the whole program. Full speed draws each command immediately. Step by step animates the command queue. The editor provides `previewSize` and `canvPos` for creating a responsive canvas preview.
+The editor gives user-written JavaScript an isolated preview frame. Select an example or write your own using `Plot` and `Turtle`. The editor shows the static settings it applies before running your code. Change Execution, Animation FPS, or Canvas background to rerun the whole program. Full speed draws each command immediately. Step by step animates the command queue. The editor provides `previewWidth`, `previewHeight`, `previewSize`, and `canvPos` as preview helpers. They belong to the editor wrapper. When using the core on a separate HTML page, pass your own dimensions and parent element.
 
 ```js
 const plot = new Plot(previewSize, previewSize, canvPos);

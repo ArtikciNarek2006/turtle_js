@@ -23,3 +23,19 @@
 .guide :not(pre) > code { color: var(--accent); }
 .command-list dt { margin-top: .7rem; }
 .command-list dd { margin: .15rem 0 .5rem; }
+
+.guide figure {
+    margin: 1rem 0;
+}
+.guide figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+}
+.guide figcaption {
+    margin-top: .4rem;
+    color: var(--muted);
+    font-size: .88rem;
+}

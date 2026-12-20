@@ -38,6 +38,7 @@ for (let i = 0; i < 360; i++) {
 
 const example = document.getElementById('example');
 const runButton = document.getElementById('run');
+const theme = document.getElementById('theme');
 const preview = document.getElementById('preview');
 const status = document.getElementById('status');
 const textarea = document.getElementById('source');
@@ -50,7 +51,7 @@ const editor = CodeMirror.fromTextArea(textarea, {
     lineNumbers: true,
     lineWrapping: true,
     mode: 'javascript',
-    theme: 'dracula',
+    theme: theme.value,
     extraKeys: { 'Ctrl-Enter': run, 'Cmd-Enter': run }
 });
 editor.getInputField().setAttribute('aria-label', 'Turtle JavaScript');
@@ -97,6 +98,10 @@ window.addEventListener('message', event => {
     if (type === 'turtle-error') setStatus(message, true);
 });
 runButton.addEventListener('click', run);
+theme.addEventListener('change', () => {
+    editor.setOption('theme', theme.value);
+    document.body.dataset.editorTheme = theme.value;
+});
 for (const input of [mode, framerate, background]) {
     input.addEventListener('change', run);
 }

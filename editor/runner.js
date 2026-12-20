@@ -1,5 +1,7 @@
 const canvPos = document.getElementById('stage');
-const previewSize = 480;
+const previewWidth = 480;
+const previewHeight = 480;
+const previewSize = Math.min(previewWidth, previewHeight);
 const util = Util;
 
 function clear() {
