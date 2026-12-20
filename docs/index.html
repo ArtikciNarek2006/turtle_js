@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurtleJS guide</title>
+  <link rel="stylesheet" href="../editor/site.css">
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body>
+  <main class="guide">
+    <nav aria-label="TurtleJS navigation">
+      <a href="../demos/index.html">Demos</a>
+      <a href="../editor/index.html">Open editor</a>
+    </nav>
+    <h1>TurtleJS guide</h1>
+    <p>This getting-started guide was recently generated with AI assistance to make the existing TurtleJS demos and editor easier to use.</p>
+
+    <section aria-labelledby="start">
+      <h2 id="start">Draw a square</h2>
+      <p>Paste a complete example into the editor and press <strong>Run</strong> or <kbd>Ctrl / ⌘ + Enter</kbd>. The editor provides <code>previewSize</code> and <code>canvPos</code> for the drawing area.</p>
+      <pre><code data-example="square">const plot = new Plot(previewSize, previewSize, canvPos);
+const turtle = new Turtle(plot);
+turtle.pu();
+turtle.go(185, 185);
+turtle.pd();
+turtle.pc("#a3edbc");
+turtle.pw(3);
+
+for (let side = 0; side &lt; 4; side++) {
+    turtle.fw(110);
+    turtle.tr(PI / 2);
+}</code></pre>
+      <p>Angles are in radians. <code>PI / 2</code> is a quarter turn and <code>TWO_PI</code> is a full turn.</p>
+    </section>
+
+    <section aria-labelledby="settings">
+      <h2 id="settings">Choose how it runs</h2>
+      <p><strong>Full speed</strong> executes commands as JavaScript calls them. <strong>Step by step</strong> queues the commands and draws them over time. Changing a run setting starts the program again with a fresh canvas.</p>
+      <p>In a standalone script, set these values before creating a <code>Plot</code> or <code>Turtle</code>. The editor applies the values shown above the code.</p>
+      <pre><code>Plot.running_mode = "step-by-step"; // or "full-speed"
+Turtle.defaultFramerate = 30;
+Plot.defaultBackground = "#111816";</code></pre>
+    </section>
+
+    <section aria-labelledby="commands">
+      <h2 id="commands">Turtle commands</h2>
+      <dl class="command-list">
+        <dt><code>fw(distance)</code> / <code>bw(distance)</code></dt><dd>Move forward or backward by a distance in canvas pixels.</dd>
+        <dt><code>tr(angle)</code> / <code>tl(angle)</code></dt><dd>Turn right or left by an angle in radians.</dd>
+        <dt><code>go(x, y)</code> / <code>center()</code></dt><dd>Move to a coordinate or return to the canvas center. Lift the pen first if you want to move without drawing.</dd>
+        <dt><code>pu()</code> / <code>pd()</code></dt><dd>Lift or lower the pen.</dd>
+        <dt><code>pc(color)</code> / <code>pw(width)</code></dt><dd>Set the pen to a CSS color and a width in pixels.</dd>
+        <dt><code>line(x1, y1, x2, y2)</code> / <code>point(x, y, radius)</code></dt><dd>Draw a segment or a circular mark at explicit coordinates.</dd>
+        <dt><code>sh()</code> / <code>ss()</code></dt><dd>Hide or show the turtle icon in the animated preview.</dd>
+        <dt><code>clear()</code> / <code>reset()</code></dt><dd>Clear the drawing or reset the turtle’s position and pen settings.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="keyboard">
+      <h2 id="keyboard">Move with the arrow keys</h2>
+      <p>Choose <strong>Full speed</strong>, run this example, then click inside the drawing so it receives the keystrokes. Up and Down move the turtle. Left and Right turn it.</p>
+      <pre><code data-example="keyboard">const plot = new Plot(previewSize, previewSize, canvPos);
+const turtle = new Turtle(plot);
+turtle.pc("#8bddd4");
+turtle.pw(3);
+
+plot.canvas.tabIndex = 0;
+plot.canvas.setAttribute("aria-label", "Turtle drawing with arrow keys");
+plot.canvas.addEventListener("pointerdown", () =&gt; plot.canvas.focus());
+
+plot.canvas.addEventListener("keydown", event =&gt; {
+    switch (event.key) {
+        case "ArrowUp":    turtle.fw(12); break;
+        case "ArrowDown":  turtle.bw(12); break;
+        case "ArrowLeft":  turtle.tl(PI / 12); break;
+        case "ArrowRight": turtle.tr(PI / 12); break;
+        default: return;
+    }
+    event.preventDefault();
+});</code></pre>
+    </section>
+
+    <section aria-labelledby="patterns">
+      <h2 id="patterns">Use functions, arrays, and pointer events</h2>
+      <p>A function lets you reuse a drawing command. An array can hold colors, and the remainder operator <code>%</code> cycles through them. This example draws a new mark each time you click or tap the canvas.</p>
+      <pre><code data-example="pointer">const plot = new Plot(previewSize, previewSize, canvPos);
+const turtle = new Turtle(plot);
+const colors = ["#a3edbc", "#8bddd4", "#f7c47e"];
+let nextColor = 0;
+
+function mark(x, y) {
+    turtle.pc(colors[nextColor]);
+    turtle.pw(3);
+    turtle.point(x, y, 8);
+    nextColor = (nextColor + 1) % colors.length;
+}
+
+plot.canvas.addEventListener("pointerdown", event =&gt; {
+    const box = plot.canvas.getBoundingClientRect();
+    const x = (event.clientX - box.left) * plot.canvas.width / box.width;
+    const y = (event.clientY - box.top) * plot.canvas.height / box.height;
+    mark(x, y);
+});</code></pre>
+      <p>For continuous animation, use <code>requestAnimationFrame(draw)</code> to schedule the next frame. The <a href="../demos/pyramid/script.js">rotating pyramid script</a> shows this pattern in a complete demo.</p>
+    </section>
+  </main>
+</body>
+</html>

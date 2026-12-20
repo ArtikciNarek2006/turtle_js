@@ -4,6 +4,7 @@ TurtleJS draws on an HTML canvas with programmable turtle commands. The project 
 
 - [Demo hub](demos/index.html)
 - [Browser editor](editor/index.html)
+- [Getting-started guide](docs/index.html)
 - [Polar heart](demos/heart/index.html)
 - [Rotating pyramid](demos/pyramid/index.html)
 

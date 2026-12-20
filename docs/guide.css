@@ -1,0 +1,25 @@
+.guide {
+    max-width: 51rem;
+    margin: 0 auto;
+    padding: clamp(1rem, 5vw, 3rem);
+    line-height: 1.55;
+}
+.guide nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.guide h2 { margin-top: 1.65rem; }
+.guide p, .guide dd { color: var(--muted); }
+.guide pre {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    padding: .8rem 1rem;
+    overflow-x: auto;
+}
+.guide code { font-family: ui-monospace, monospace; }
+.guide :not(pre) > code { color: var(--accent); }
+.command-list dt { margin-top: .7rem; }
+.command-list dd { margin: .15rem 0 .5rem; }
