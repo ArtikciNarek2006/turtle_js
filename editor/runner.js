@@ -12,12 +12,19 @@ function reply(type, message) {
 
 window.addEventListener('message', event => {
     if (event.source !== window.parent || event.data?.type !== 'turtle-run') return;
-    const { source } = event.data;
+    const { source, settings } = event.data;
     if (typeof source !== 'string') return;
 
     try {
         clear();
-        Plot.running_mode = 'full-speed';
+        if (!settings || !['full-speed', 'step-by-step'].includes(settings.mode) ||
+            !Number.isInteger(settings.framerate) || settings.framerate < 1 || settings.framerate > 60 ||
+            typeof settings.background !== 'string' || !/^#[0-9a-f]{6}$/i.test(settings.background)) {
+            throw new Error('Invalid run settings.');
+        }
+        Plot.running_mode = settings.mode;
+        Turtle.defaultFramerate = settings.framerate;
+        Plot.defaultBackground = settings.background;
         new Function(source)();
         reply('turtle-complete', 'Drawing started.');
     } catch (error) {

@@ -1,5 +1,6 @@
 class Plot {
     static running_mode = "step-by-step";
+    static defaultBackground = "";
     runOnCall = "";
     #plot_id = 0;
     #render_frame;
@@ -55,6 +56,7 @@ class Plot {
         this.canvas.width = width;
         this.canvas.height = height;
         this.canvas.className = className;
+        this.canvas.style.backgroundColor = Plot.defaultBackground;
         this.index = this.#plot_id;
         this.#plot_id += 1;
         this.canvas.id = (id == undefined) ? `canvas_${this.#plot_id}` : id;

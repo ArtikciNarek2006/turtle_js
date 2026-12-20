@@ -1,8 +1,11 @@
+// Set these before creating a Plot or Turtle.
+// "step-by-step" animates commands. "full-speed" draws them immediately.
 Plot.running_mode = "full-speed";
+Turtle.defaultFramerate = 40;
+Plot.defaultBackground = "";
 var plot = new Plot(700, 720, document.body, "turtle_canvas", undefined);
 var t = new Turtle(plot);
 simplify_usage("t");
-framerate(40);
 
 function getRandomColor() {
     var r = Util.random(0, 255);

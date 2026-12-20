@@ -1,8 +1,11 @@
+// Set these before creating a Plot or Turtle.
+// "step-by-step" animates commands. "full-speed" draws them immediately.
 Plot.running_mode = "full-speed";
+Turtle.defaultFramerate = 40;
+Plot.defaultBackground = "";
 var plot = new Plot(700, 640, document.body, "turtle_canvas", undefined);
 var t = new Turtle(plot);
 simplify_usage("t");
-framerate(40);
 var points = [
     [0, 0, -1],
     [-1, -1, 1],
@@ -43,6 +46,11 @@ function rotateZ(point, angle) {
 function draw() {
     id = window.requestAnimationFrame(draw);
     try {
+        // Let the previous frame finish before queuing another one.
+        if (!plot.runOnCall && t.command_i < t.commands_count) return;
+        t.commands.length = 0;
+        t.commands_count = 0;
+        t.command_i = 0;
         clear();
         for (var i = 0; i < points.length; i++) {
             window.point(points[i][0] * exp + 350, points[i][2] * exp + plot.canvas.height / 2, 5);

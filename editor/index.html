@@ -28,6 +28,22 @@
   <main class="workspace">
     <section class="panel code-panel" aria-labelledby="code-title">
       <h2 id="code-title">JavaScript <kbd>Ctrl / ⌘ + Enter</kbd></h2>
+      <fieldset class="run-settings">
+        <legend>Run settings</legend>
+        <label>Execution
+          <select id="mode">
+            <option value="full-speed">Full speed</option>
+            <option value="step-by-step">Step by step</option>
+          </select>
+        </label>
+        <label>Animation FPS
+          <input id="framerate" type="number" min="1" max="60" step="1" value="30" required>
+        </label>
+        <label>Canvas background
+          <input id="background" type="color" value="#111816">
+        </label>
+      </fieldset>
+      <pre id="setup-code" aria-label="Settings applied before your code"></pre>
       <textarea id="source" aria-label="Turtle JavaScript"></textarea>
     </section>
     <section class="panel output-panel" aria-labelledby="preview-title">

@@ -41,6 +41,10 @@ const runButton = document.getElementById('run');
 const preview = document.getElementById('preview');
 const status = document.getElementById('status');
 const textarea = document.getElementById('source');
+const mode = document.getElementById('mode');
+const framerate = document.getElementById('framerate');
+const background = document.getElementById('background');
+const setupCode = document.getElementById('setup-code');
 textarea.value = examples[example.value];
 const editor = CodeMirror.fromTextArea(textarea, {
     lineNumbers: true,
@@ -58,6 +62,18 @@ function setStatus(message, isError = false) {
 }
 
 function run() {
+    if (!framerate.reportValidity()) return;
+    const settings = {
+        mode: mode.value,
+        framerate: framerate.valueAsNumber,
+        background: background.value
+    };
+    setupCode.textContent = [
+        `Plot.running_mode = "${settings.mode}";`,
+        `Turtle.defaultFramerate = ${settings.framerate};`,
+        `Plot.defaultBackground = "${settings.background}";`
+    ].join('\n');
+
     setStatus('Running…');
     const source = editor.getValue();
     const nextFrame = document.createElement('iframe');
@@ -65,7 +81,7 @@ function run() {
     nextFrame.setAttribute('sandbox', 'allow-scripts');
     nextFrame.addEventListener('load', () => {
         if (frame === nextFrame) {
-            nextFrame.contentWindow.postMessage({ type: 'turtle-run', source }, '*');
+            nextFrame.contentWindow.postMessage({ type: 'turtle-run', source, settings }, '*');
         }
     }, { once: true });
     nextFrame.srcdoc = previewDocument;
@@ -81,6 +97,9 @@ window.addEventListener('message', event => {
     if (type === 'turtle-error') setStatus(message, true);
 });
 runButton.addEventListener('click', run);
+for (const input of [mode, framerate, background]) {
+    input.addEventListener('change', run);
+}
 example.addEventListener('change', () => {
     editor.setValue(examples[example.value]);
     run();
