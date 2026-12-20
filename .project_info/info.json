@@ -1,0 +1,20 @@
+{
+    "id": "c0dc2631-e3b9-505f-8f16-dba382f304ca",
+    "title": "TurtleJS",
+    "desciption_short": "A JavaScript turtle editor with drawing and wireframe demos.",
+    "description_long": "Run turtle programs in the responsive browser editor, or browse the polar heart and rotating pyramid demos. The demos and editor use the same turtle engine.",
+    "icon_file_name": "main.png",
+    "images": [
+        "main.png"
+    ],
+    "github_url": "https://github.com/ArtikciNarek2006/turtle_js",
+    "tags": [
+        "JavaScript",
+        "Canvas",
+        "Education"
+    ],
+    "date_published": "2026-12-20",
+    "version": "1.0",
+    "entry": "demos/index.html",
+    "editor_entry": "editor/index.html"
+}

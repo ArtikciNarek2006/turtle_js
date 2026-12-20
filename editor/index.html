@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurtleJS editor</title>
+  <link rel="stylesheet" href="./vendor/codemirror.css">
+  <link rel="stylesheet" href="./vendor/dracula.css">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./vendor/codemirror.js"></script>
+  <script defer src="./vendor/javascript.js"></script>
+  <script defer src="./preview-document.js"></script>
+  <script defer src="./editor.js"></script>
+</head>
+<body class="editor-page">
+  <header class="app-header">
+    <div><a class="home-link" href="../demos/index.html">← Demos</a><h1>TurtleJS Editor</h1></div>
+    <div class="toolbar">
+      <label for="example">Example</label>
+      <select id="example">
+        <option value="spiral">Spiral</option>
+        <option value="polygon">Polygon</option>
+        <option value="heart">Heart</option>
+      </select>
+      <button id="run" type="button">Run</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="panel code-panel" aria-labelledby="code-title">
+      <h2 id="code-title">JavaScript <kbd>Ctrl / ⌘ + Enter</kbd></h2>
+      <textarea id="source" aria-label="Turtle JavaScript"></textarea>
+    </section>
+    <section class="panel output-panel" aria-labelledby="preview-title">
+      <h2 id="preview-title">Drawing</h2>
+      <div id="preview"></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

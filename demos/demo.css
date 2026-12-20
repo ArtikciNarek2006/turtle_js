@@ -1,0 +1,28 @@
+html, body{
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+canvas{
+    border: 1px red solid;
+}
+.demo-back {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    padding: .6rem .85rem;
+    border-radius: .4rem;
+    background: #19392e;
+    color: #e7f4ec;
+    font: 500 14px system-ui, sans-serif;
+}
+.turtle_canvas {
+    max-width: 100vw;
+    max-height: 100svh;
+    object-fit: contain;
+}
